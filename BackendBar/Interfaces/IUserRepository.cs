@@ -4,10 +4,10 @@ namespace BackendBar.Interfaces
 {
     public interface IUserRepository
     {
-        Task<List<User>> getAllUsers();
-        Task addUser(User user);
-        Task<User?> userById(int id);
-        Task<bool> deleteUserById(int id);
-        Task<User?> updateUserById(User user);
+        Task<List<ApplicationUser>> getAllUsers();
+        Task<ApplicationUser?> userById(string id);
+        Task addUser(ApplicationUser user);
+        Task<bool> deleteUserById(string id);
+        Task<ApplicationUser?> updateUserById(ApplicationUser user);
     }
 }

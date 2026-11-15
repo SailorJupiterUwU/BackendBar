@@ -12,22 +12,24 @@ namespace BackendBar.Repositories.Entity
         {
             _context = context;
         }
-        public async Task<List<User>> getAllUsers()
+
+        public async Task<List<ApplicationUser>> getAllUsers()
         {
             return await _context.Users.AsNoTracking().ToListAsync();
         }
 
-        public async Task<User?> userById(int id)
+        public async Task<ApplicationUser?> userById(string id)
         {
             return await _context.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == id);
         }
 
-        public async Task addUser(User user)
+        public async Task addUser(ApplicationUser user)
         {
             _context.Users.Add(user);
             await _context.SaveChangesAsync();
         }
-        public async Task<bool> deleteUserById(int id)
+
+        public async Task<bool> deleteUserById(string id)
         {
             var user = await _context.Users.FindAsync(id);
             if (user != null)
@@ -39,13 +41,13 @@ namespace BackendBar.Repositories.Entity
             return false;
         }
 
-        public async Task<User?> updateUserById(User user)
+        public async Task<ApplicationUser?> updateUserById(ApplicationUser user)
         {
             var existingUser = await _context.Users.FindAsync(user.Id);
             if (existingUser != null)
             {
                 existingUser.Name = user.Name;
-                existingUser.Phone = user.Phone;
+                existingUser.PhoneNumber = user.PhoneNumber;
                 existingUser.Email = user.Email;
                 await _context.SaveChangesAsync();
                 return existingUser;

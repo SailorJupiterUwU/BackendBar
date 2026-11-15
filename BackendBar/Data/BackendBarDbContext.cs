@@ -1,9 +1,10 @@
 ﻿using BackendBar.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace BackendBar.Data
 {
-    public class BackendBarDbContext : DbContext
+    public class BackendBarDbContext : IdentityDbContext<ApplicationUser>
     {
         public BackendBarDbContext(DbContextOptions <BackendBarDbContext> options) : base(options)
         {
@@ -11,17 +12,11 @@ namespace BackendBar.Data
 
         }
 
-        public DbSet<User> Users => Set<User>();
         public DbSet<Proveedor> Proveedores => Set<Proveedor>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<User>(entity =>
-            {
-                entity.Property(u => u.Name).HasMaxLength(100);
-                entity.Property(u => u.Phone).HasMaxLength(15);
-                entity.Property(u => u.Email).HasMaxLength(100);
-            });
+            base.OnModelCreating(modelBuilder);
 
             modelBuilder.Entity<Proveedor>(entity =>
             {

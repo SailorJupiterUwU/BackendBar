@@ -1,10 +1,13 @@
-using BackendBar.Interfaces;
-using BackendBar.Repositories.Entity;
 using BackendBar.Data;
-using Microsoft.EntityFrameworkCore;
+using BackendBar.Interfaces;
+using BackendBar.Models;
+using BackendBar.Repositories.Entity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using Microsoft.Win32;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,6 +17,17 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddDbContext<BackendBarDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddIdentityCore<ApplicationUser>(options => 
+{
+    options.Password.RequiredLength = 8; 
+    options.Password.RequireDigit = true; 
+    options.Password.RequireUppercase = true; 
+    options.Password.RequireLowercase = true;
+    options.Password.RequireNonAlphanumeric = false; 
+    options.User.RequireUniqueEmail = true;
+}).AddRoles<IdentityRole>().AddEntityFrameworkStores<BackendBarDbContext>();
+
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IProveedorRepository, ProveedorRepository>();
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -53,14 +67,18 @@ c.AddSecurityRequirement(document => new OpenApiSecurityRequirement
 });
 
 var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+using (var scope = app.Services.CreateScope())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
-    app.MapGet("/", () => Results.Redirect("/swagger"));
+    await IdentitySeeder.SeedAsync(scope.ServiceProvider, app.Configuration);
 }
+
+    // Configure the HTTP request pipeline.
+    if (app.Environment.IsDevelopment())
+    {
+        app.UseSwagger();
+        app.UseSwaggerUI();
+        app.MapGet("/", () => Results.Redirect("/swagger"));
+    }
 
 app.UseHttpsRedirection();
 

@@ -18,13 +18,13 @@ namespace BackendBar.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<List<User>>> GetAllUsers()
+        public async Task<ActionResult<List<ApplicationUser>>> GetAllUsers()
         {
             return Ok(await _userRepository.getAllUsers());
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<User>> UserById(int id)
+        public async Task<ActionResult<ApplicationUser>> UserById(string id)
         {
             var user = await _userRepository.userById(id);
             if (user == null)
@@ -34,13 +34,14 @@ namespace BackendBar.Controllers
 
         [HttpPost]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult> AddUser([FromBody] User user)
+        public async Task<ActionResult> AddUser([FromBody] ApplicationUser user)
         {
-            var newUser = new User
+            var newUser = new ApplicationUser
             {
                 Name = user.Name,
-                Phone = user.Phone,
+                PhoneNumber = user.PhoneNumber,
                 Email = user.Email,
+                UserName = user.Email, // Identity requiere UserName para autenticación/búsquedas
                 RoleId = user.RoleId
             };
 
@@ -50,7 +51,7 @@ namespace BackendBar.Controllers
 
         [HttpPut]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<User>> UpdateUser([FromBody] User user)
+        public async Task<ActionResult<ApplicationUser>> UpdateUser([FromBody] ApplicationUser user)
         {
             var updated = await _userRepository.updateUserById(user);
             if (updated == null)
@@ -60,7 +61,7 @@ namespace BackendBar.Controllers
 
         [HttpDelete("{id}")]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult> DeleteUserById(int id)
+        public async Task<ActionResult> DeleteUserById(string id)
         {
             var deleted = await _userRepository.deleteUserById(id);
             if (!deleted)
