@@ -1,4 +1,4 @@
-﻿using BackendBar.Interfaces;
+﻿using BackendBar.Services;
 using BackendBar.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -11,29 +11,23 @@ namespace BackendBar.Controllers
 
         public class ProveedoresController : ControllerBase
         {
-            private readonly IProveedorRepository _proveedorRepository;
+            private readonly IProveedorService _proveedorService;
 
-            public ProveedoresController(IProveedorRepository proveedorRepository)
+            public ProveedoresController(IProveedorService proveedorService)
             {
-                _proveedorRepository = proveedorRepository;
+                _proveedorService = proveedorService;
             }
 
             [HttpPost]
             [Authorize(Roles = "Admin")]
             public async Task<ActionResult> AddProveedor([FromBody] Proveedor proveedor)
             {
-                var newProveedor = new Proveedor
-                {
-                    Nombre = proveedor.Nombre,
-                    Telefono = proveedor.Telefono,
-                    Activo = proveedor.Activo,
-                };
+                var newProveedor = await _proveedorService.AddProveedor(proveedor);
 
-                await _proveedorRepository.addProveedor(newProveedor);
-                return Ok(proveedor);
+                return Ok(newProveedor);
             }
 
-            
+
         }
     
 }
