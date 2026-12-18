@@ -1,0 +1,71 @@
+﻿@page "/tareas"
+@using BarWeb.Models
+
+<PageTitle>Lista Rápida de Tareas</PageTitle>
+<h3>Lista Rápida de Tareas</h3>
+
+<div class="input-group mb-3">
+    <input class="form-control"
+           placeholder="Escribe una tarea..."
+           @bind="nuevaTareaTitulo"
+           @bind:event="oninput" />
+    <button class="btn btn-primary"
+            @onclick="AgregarTarea"
+            disabled="@string.IsNullOrWhiteSpace(nuevaTareaTitulo)">
+        Agregar
+    </button>
+</div>
+
+@if (tareas.Count == 0)
+{
+    <div class="alert alert-info">
+        Todavía no tienes tareas. Agrega la primera arriba.
+    </div>
+}
+else
+{
+    <p class="text-muted">
+        Pendientes: <strong>@tareas.Count(t => !t.TareaCompletada)</strong> de @tareas.Count
+    </p>
+    <ul class="list-group">
+        @foreach (var tarea in tareas)
+        {
+            <TareaItemComponent Tarea="tarea" OnDelete="EliminarTarea"></TareaItemComponent>
+        }
+    </ul>
+}
+
+<TaskSummary 
+    TotalTasks="@tareas.Count"
+    CompletedTasks="@tareas.Count(t => t.TareaCompletada)"
+    PendingTasks="@tareas.Count(t => !t.TareaCompletada)" />
+
+@code {
+    private string nuevaTareaTitulo = string.Empty;
+    private int siguienteId = 1;
+    private List<TareaItem> tareas = new();
+
+    private void AgregarTarea()
+    {
+        if (string.IsNullOrWhiteSpace(nuevaTareaTitulo))
+            return;
+
+        tareas.Add(new TareaItem
+        {
+            Id = siguienteId++,
+            TareaTitulo = nuevaTareaTitulo.Trim(),
+            TareaCompletada = false
+        });
+
+        nuevaTareaTitulo = string.Empty;
+    }
+
+    private void EliminarTarea(int id)
+    {
+        var tarea = tareas.FirstOrDefault(t => t.Id == id);
+        if (tarea is not null)
+        {
+            tareas.Remove(tarea);
+        }
+    }
+}

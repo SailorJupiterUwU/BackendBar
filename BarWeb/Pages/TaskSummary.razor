@@ -1,0 +1,19 @@
+﻿<div class="card p-3" style="margin-top: 25px;">
+    <h3>Task Summary</h3>
+
+    <p> Total Tasks: @TotalTasks</p>
+    <p> Completed Tasks: @CompletedTasks</p>
+    <p> Pending Tasks: @PendingTasks</p>
+</div>
+
+@code{
+    [Parameter]
+    public int TotalTasks { get; set; } = 0;
+
+    [Parameter]
+    public int CompletedTasks { get; set; } = 0;
+
+    [Parameter]
+    public int PendingTasks { get; set; } = 0;
+
+}

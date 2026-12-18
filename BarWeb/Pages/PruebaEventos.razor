@@ -1,0 +1,17 @@
+﻿@page "/prueba-eventos"
+<h3>Prueba de Comunicacion de Eventos</h3>
+<TareaItemComponent
+    IdTarea="2"
+    Titulo="Tarea de prueba"
+    AlEliminar="MostrarIdentificador"/>
+<p>@mensaje</p>
+
+@code {
+    private string mensaje ="Todavia no se ha solicitado la eliminacion de la tarea";
+
+    private void MostrarIdentificador(int id)
+    {
+        mensaje = $"El componente hijo ha solicitado eliminar la tarea con ID: {id}";
+    }
+
+}

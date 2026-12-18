@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="BackendBar/BackendBar.csproj" />
+  <Project Path="BarWeb/BarWeb.csproj" Id="f0a3b7fa-4665-49d9-91c6-f16f915db10b" />
 </Solution>

@@ -1,0 +1,27 @@
+﻿@using BarWeb.Models
+
+<li
+    <input type="checkbox" @bind="Tarea.TareaCompletada"/>
+    <span style="@Tarea.TareaCompletada? "text-decoration: line-trough;" :"")">@Tarea.TareaTitulo</span>
+    <button @onclick="Eliminar">
+        Eliminar
+    </button>
+</li>
+
+@code {
+    [Parameter]
+    public TareaItem Tarea { get; set; } = default;
+
+    [Parameter]
+    public EventCallback<int> OnDelete { get; set; }
+
+    private async Task Eliminar()
+    {
+        if (Tarea != null)
+        {
+            await OnDelete.InvokeAsync(Tarea.Id);
+        }
+    
+    }
+
+}
