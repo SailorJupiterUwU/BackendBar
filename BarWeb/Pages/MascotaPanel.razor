@@ -1,0 +1,19 @@
+﻿<div class="card p-3">
+	<h3>Mascota</h3>
+	<p>Energía: @Energia</p>
+	<button class="btn btn-primary" @onclick="NotificarJuego">
+		Jugar
+	</button>
+</div>
+
+@code {
+	[Parameter]
+	public int Energia { get; set; }
+	[Parameter]
+	public EventCallback<int> AlJugar { get; set; }
+
+	private async Task NotificarJuego()
+	{
+		await AlJugar.InvokeAsync(1);
+	}
+}
