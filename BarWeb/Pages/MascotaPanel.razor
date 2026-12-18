@@ -10,10 +10,11 @@
 	[Parameter]
 	public int Energia { get; set; }
 	[Parameter]
-	public EventCallback<int> AlJugar { get; set; }
+	public EventCallback<int> EnergiaChanged { get; set; }
 
 	private async Task NotificarJuego()
 	{
-		await AlJugar.InvokeAsync(1);
+		int nuevaEnergia = Math.Max(Energia - 1, 0);
+		await EnergiaChanged.InvokeAsync(nuevaEnergia);
 	}
 }

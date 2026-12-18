@@ -1,0 +1,17 @@
+﻿<input type="text" id="energiaAsignada" @bind="Energia"/>
+<button class="btn btn-primary" @onclick="AsignarEnergia">
+	Establecer
+</button>
+@code {
+
+	[Parameter]
+	public int Energia { get; set; }
+
+	[Parameter]
+	public EventCallback<int> EnergiaChanged { get; set; }
+
+	private async Task AsignarEnergia()
+	{
+		await EnergiaChanged.InvokeAsync(Energia);
+	}
+}

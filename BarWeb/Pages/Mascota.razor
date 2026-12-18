@@ -1,20 +1,29 @@
 ﻿@page "/mascota"
 <h3>Panel de la mascota</h3>
-<MascotaPanel Energia="@energia" AlJugar="RestarEnergia" />
-@if (energia == 0)
+
+<TextEnergia @bind-Energia="Energia" />
+
+<MascotaPanel @bind-Energia = "Energia" />
+@if (Energia == 0)
 {
 	<p class="text-danger">La mascota está agotada.</p>
 }
 
 @code {
-	private int energia = 5;
+	private int energiaAsignadaBtn;
+	private int Energia;
 
 	private void RestarEnergia(int cantidad)
 	{
-		energia -= cantidad;
-		if (energia < 0)
+		Energia -= cantidad;
+		if (Energia < 0)
 		{
-			energia = 0;
+			Energia = 0;
 		}
+	}
+
+	private void AsignarEnergia()
+	{
+		Energia = energiaAsignadaBtn;
 	}
 }
