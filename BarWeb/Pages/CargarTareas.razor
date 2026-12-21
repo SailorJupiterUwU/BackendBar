@@ -1,0 +1,40 @@
+﻿@page "/carga-tareas"
+
+<h3>Monitor de tareas</h3>
+
+@if (cargando)
+{
+    <p>Consultando información del servidor...</p>
+}
+else
+{
+    <h4>Lista de tareas</h4>
+    @foreach (var tarea in tareas)
+    {
+        <p>@tarea</p>
+    }
+}
+
+@code {
+    private bool cargando = true;
+    private List<string> tareas = new();
+    protected override async Task OnInitializedAsync()
+    {
+        Console.WriteLine("1. Iniciando consulta...");
+
+        await Task.Delay(3000);
+
+        tareas = new List<string>
+    {
+        "Estudiar Blazor WebAssembly",
+        "Aprender programación asíncrona",
+        "Desarrollar una aplicación web",
+        "Practicar C#"
+    };
+
+        cargando = false;
+
+        Console.WriteLine("2. Consulta finalizada");
+    }
+
+}
